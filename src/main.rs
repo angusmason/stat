@@ -70,9 +70,9 @@ fn main() {
                                 model.zoom *= 1. + *delta as f32;
                             }
                             WindowEvent::MouseInput { state, button, .. } => {
-                                 if model.egui.ctx().is_pointer_over_area() {
-                            return;
-                        }
+                                if model.egui.ctx().is_pointer_over_area() {
+                                    return;
+                                }
                                 let position = (vec2(app.mouse.x, app.mouse.y) / model.zoom
                                     - model.offset)
                                     / SCALE;
@@ -935,8 +935,9 @@ impl Structure {
                                     (false, true) => (b, a),
                                     (true, true) => panic!("degenerate member at {}", joint_index),
                                 };
-                            let tension_direction =
-                                self.joints[*away_from_joint] - self.joints[*at_joint];
+                            let tension_direction = (self.joints[*away_from_joint]
+                                - self.joints[*at_joint])
+                                .normalize();
                             Some(
                                 solution[index].map_or(Err((tension_direction, index)), |force| {
                                     Ok(force * tension_direction)
